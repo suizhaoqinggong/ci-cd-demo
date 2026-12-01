@@ -10,11 +10,6 @@ app.get('/api/hello', (_req, res) => {
 });
 
 app.get('/health', (_req, res) => {
-  // 实验 B 故障注入：仅在生产环境（systemd 设置 NODE_ENV=production）返回 503，CI 测试不受影响
-  if (process.env.NODE_ENV === 'production') {
-    res.status(503).send('unhealthy');
-    return;
-  }
   res.status(200).send('ok');
 });
 
